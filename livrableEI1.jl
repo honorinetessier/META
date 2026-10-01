@@ -119,17 +119,25 @@ function resoudreSPP(fname)
     X,z = recherche_locale_SPP(C,A,X_0)
 
 
-    println("----Résultat SPP----")
-    println("solution glouton : ",X_0)
-    println("valeur de z = ",z_0)
-    println("solution finale (après recherche locale) : ",X)
-    println("valeur de z = ",z)
+    println("----Résultat SPP $fname ----")
+    #println("solution glouton : ",X_0)
+    println("valeur de z glouton = ",z_0)
+    #println("solution finale (après recherche locale) : ",X)
+    println("valeur de z après recherche locale = ",z)
     
 
 end 
 
 
 function experimentation()
+    fichiers = readdir("Data")
+    for f in fichiers 
+        fname=joinpath("Data", f)
+        t_debut = time()
+        resoudreSPP(fname)
+        cpu_t = time() - t_debut
+        println("Temps CPU (CPUt)   : ",cpu_t, " secondes")
+    end
 end
 
 
