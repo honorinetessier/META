@@ -4,10 +4,7 @@ include("getfname.jl")
 using JuMP
 using LinearAlgebra
 
-function resoudreSPP(fname)
-    C, A = loadSPP(fname)
-    @show C
-    @show A
+function solution_SPP(C,A)
     n,m=size(A)
     
     liste_Var = [Int[] for _ in 1:m]
@@ -36,7 +33,7 @@ function resoudreSPP(fname)
 
             if Candidats[x]==true
         
-                u = C[x]/length(liste_Var[x])
+                u = C[x]/length(liste_Var[x]) #ici pas besoin de tester si diviseur nul car lenght jamais nul
 
                 if u > best 
                     best = u
@@ -75,9 +72,9 @@ function admissible(x_out,x_in,couverture,A)
     return maximum(new_couverture)<=1 
 end
 
-function recherche_locale(C,A,X_init)
+function recherche_locale_SPP(C,A,X_init)
     X = copy(X_init)
-    couverture = A*X_init
+    couverture = A*X
     z=dot(C,X)
     amelioration = true
 
@@ -90,9 +87,9 @@ function recherche_locale(C,A,X_init)
         for x_out in 1:length(X)
             if(X[x_out]==1)
                 for x_in in 1:length(X)
-                    if(X[x_in]==0)
+                    if X[x_in]==0
                         z_voisin = z - C[x_out] + C[x_in]
-                        if (z_voisin > best_z && admissible(x_out,x_in,couverture,A))
+                        if z_voisin > best_z && admissible(x_out,x_in,couverture,A)
                             best_z=z_voisin
                             x_out_best=x_out
                             x_in_best=x_in
@@ -115,3 +112,25 @@ function recherche_locale(C,A,X_init)
 end
 
     
+function resoudreSPP(fname)
+    C, A = loadSPP(fname)
+    X_0 = solution_SPP(C,A)
+    z_0 = dot(C,X_0)
+    X,z = recherche_locale_SPP(C,A,X_0)
+
+
+    println("----Résultat SPP----")
+    println("solution glouton : ",X_0)
+    println("valeur de z = ",z_0)
+    println("solution finale (après recherche locale) : ",X)
+    println("valeur de z = ",z)
+    
+
+end 
+
+
+function experimentation()
+end
+
+
+
