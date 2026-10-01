@@ -1,14 +1,73 @@
 include("loadSPP.jl")
 include("setSPP.jl")
 include("getfname.jl")
+using JuMP
 using LinearAlgebra
 
 function resoudreSPP(fname)
     C, A = loadSPP(fname)
     @show C
     @show A
-end
+    n,m=size(A)
+    
+    liste_Var = [Int[] for _ in 1:m]
+    liste_Contrainte = [Int[] for _ in 1:n]
+    Candidats = falses(m)
+    Solutions = zeros(Int, m)
+    nbContraintes = n
 
+    for i in 1:n
+        for j in 1:m
+            if A[i, j] == 1  
+                push!(liste_Var[j], i)          #ajout de la contrainte i a la variable j
+                push!(liste_Contrainte[i], j)  #ajout de la variable j a la contrainte i
+                Candidats[j]=true
+            end
+        end
+    end
+
+    while nbContraintes > 0 && any(Candidats)
+
+        best=0
+        u=0
+        sol=0
+
+        for x in 1:length(Candidats)
+
+            if Candidats[x]==true
+        
+                u = C[x]/length(liste_Var[x])
+
+                if u > best 
+                    best = u
+                    sol = x
+                end
+            end 
+        end
+
+        if sol!= 0 
+            Candidats[sol]=false
+
+            Taille_contraintes_sol=length(liste_Var[sol])
+            nbContraintes=nbContraintes - Taille_contraintes_sol
+
+            for c in 1:Taille_contraintes_sol
+                for v in liste_Contrainte[liste_Var[sol][c]]
+                    Candidats[v]=false
+                end
+            end
+
+            Solutions[sol]=1
+
+        else
+            break
+        end
+
+        
+    end
+    
+    return Solutions
+end
 
 
 function admissible(x_out,x_in,couverture,A)

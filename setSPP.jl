@@ -1,5 +1,6 @@
 # --------------------------------------------------------------------------- #
 # Setting the JuMP model of SPP
+using JuMP
 
 function setSPP(C, A)
   m, n = size(A)
