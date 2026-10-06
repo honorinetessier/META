@@ -2,7 +2,7 @@
 # Compliant julia 1.x
 
 # Using the following packages
-using JuMP, GLPK
+using JuMP, GLPK,HiGHS
 using LinearAlgebra
 
 include("loadSPP.jl")
@@ -19,8 +19,21 @@ C, A = loadSPP(fname)
 @show A
 
 # Solving a SPP instance with GLPK
-println("\nSolving...")
+println("\nSolving with GLPK...")
 solverSelected = GLPK.Optimizer
+spp = setSPP(C, A)
+
+set_optimizer(spp, solverSelected)
+optimize!(spp)
+
+# Displaying the results
+println("z = ", objective_value(spp))
+print("x = "); println(value.(spp[:x]))
+
+
+# Solving a SPP instance with HiGHS
+println("\nSolving with HiGHS...")
+solverSelected = HiGHS.Optimizer
 spp = setSPP(C, A)
 
 set_optimizer(spp, solverSelected)

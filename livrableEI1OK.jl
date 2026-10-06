@@ -1,0 +1,144 @@
+include("loadSPP.jl")
+include("setSPP.jl")
+include("getfname.jl")
+using JuMP
+using LinearAlgebra
+
+function solution_SPP(C,A)
+    n,m=size(A)
+    
+    liste_Var = [Int[] for _ in 1:m]
+    liste_Contrainte = [Int[] for _ in 1:n]
+    Candidats = falses(m)
+    Solutions = zeros(Int, m)
+    nbContraintes = n
+
+    for i in 1:n
+        for j in 1:m
+            if A[i, j] == 1  
+                push!(liste_Var[j], i)          #ajout de la contrainte i a la variable j
+                push!(liste_Contrainte[i], j)  #ajout de la variable j a la contrainte i
+                Candidats[j]=true
+            end
+        end
+    end
+
+    while nbContraintes > 0 && any(Candidats)
+
+        best=0
+        u=0
+        sol=0
+
+        for x in 1:length(Candidats)
+
+            if Candidats[x]==true
+        
+                u = C[x]/length(liste_Var[x]) #ici pas besoin de tester si diviseur nul car lenght jamais nul
+
+                if u > best 
+                    best = u
+                    sol = x
+                end
+            end 
+        end
+
+        if sol!= 0 
+            Candidats[sol]=false
+
+            Taille_contraintes_sol=length(liste_Var[sol])
+            nbContraintes=nbContraintes - Taille_contraintes_sol
+
+            for c in 1:Taille_contraintes_sol
+                for v in liste_Contrainte[liste_Var[sol][c]]
+                    Candidats[v]=false
+                end
+            end
+
+            Solutions[sol]=1
+
+        else
+            break
+        end
+
+        
+    end
+    
+    return Solutions
+end
+
+
+function admissible(x_out,x_in,couverture,A)
+    new_couverture = couverture - A[:,x_out] + A[:,x_in]
+    return maximum(new_couverture)<=1 
+end
+
+function recherche_locale_SPP(C,A,X_init)
+    X = copy(X_init)
+    couverture = A*X
+    z=dot(C,X)
+    amelioration = true
+
+    while amelioration
+        amelioration = false
+        best_z=z
+        x_out_best = 0 #julia commence à 1
+        x_in_best = 0
+
+        for x_out in 1:length(X)
+            if(X[x_out]==1)
+                for x_in in 1:length(X)
+                    if X[x_in]==0
+                        z_voisin = z - C[x_out] + C[x_in]
+                        if z_voisin > best_z && admissible(x_out,x_in,couverture,A)
+                            best_z=z_voisin
+                            x_out_best=x_out
+                            x_in_best=x_in
+                        end
+                    end
+                end
+            end
+        end
+
+        if z<best_z
+            X[x_out_best]=0
+            X[x_in_best]=1
+            couverture = couverture - A[:,x_out_best] + A[:,x_in_best]
+            z = best_z
+            amelioration = true
+        end
+    end
+
+    return X,z
+end
+
+    
+function resoudreSPP(fname)
+    C, A = loadSPP(fname)
+    X_0 = solution_SPP(C,A)
+    z_0 = dot(C,X_0)
+    X,z = recherche_locale_SPP(C,A,X_0)
+
+
+    println("----Résultat SPP $fname ----")
+    #println("solution glouton : ",X_0)
+    println("valeur de z glouton = ",z_0)
+    #println("solution finale (après recherche locale) : ",X)
+    println("valeur de z après recherche locale = ",z)
+    
+
+end 
+
+
+function experimentation()
+    fichiers = readdir("Data")
+    for f in fichiers 
+        fname=joinpath("Data", f)
+        t_debut = time()
+        resoudreSPP(fname)
+        cpu_t = time() - t_debut
+        println("Temps CPU (CPUt)   : ",cpu_t, " secondes")
+    end
+end
+
+
+

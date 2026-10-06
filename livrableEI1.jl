@@ -2,6 +2,7 @@ include("loadSPP.jl")
 include("setSPP.jl")
 include("getfname.jl")
 using JuMP
+using HiGHS
 using LinearAlgebra
 
 function solution_SPP(C,A)
@@ -31,9 +32,9 @@ function solution_SPP(C,A)
 
         for x in 1:length(Candidats)
 
-            if Candidats[x]==true
+            if Candidats[x]==true && length(Candidats)!=0
         
-                u = C[x]/length(liste_Var[x]) #ici pas besoin de tester si diviseur nul car lenght jamais nul
+                u = C[x]/length(liste_Var[x])
 
                 if u > best 
                     best = u
@@ -111,12 +112,41 @@ function recherche_locale_SPP(C,A,X_init)
     return X,z
 end
 
+function solution_exacte_SPP_HiGHS(C, A;X_start=nothing)
+    time_limit = 10.0
+    spp = setSPP(C, A)
+    set_optimizer(spp, HiGHS.Optimizer)
+    set_silent(spp)
+    set_time_limit_sec(spp, time_limit)
+
+    if X_start !== nothing
+    set_start_value.(spp[:x], X_start)
+    end
+
+    optimize!(spp)
+
+    statut = termination_status(spp)
+    if has_values(spp)
+        X = round.(Int, value.(spp[:x]))
+        return X, objective_value(spp), objective_bound(spp), relative_gap(spp), statut
+    else
+        return nothing, nothing, nothing, nothing, statut
+    end
+end
+
     
 function resoudreSPP(fname)
     C, A = loadSPP(fname)
+    t = time()
     X_0 = solution_SPP(C,A)
     z_0 = dot(C,X_0)
     X,z = recherche_locale_SPP(C,A,X_0)
+    t_heur = time() - t
+
+    #résolution avec HiGHs
+    t = time()
+    X_opt, z_opt, borne, gap, statut = solution_exacte_SPP_HiGHS(C, A; X_start=X)
+    t_highs = time() - t
 
 
     println("----Résultat SPP $fname ----")
@@ -124,12 +154,19 @@ function resoudreSPP(fname)
     println("valeur de z glouton = ",z_0)
     #println("solution finale (après recherche locale) : ",X)
     println("valeur de z après recherche locale = ",z)
+    #print le temps de résolution  
+    println("CPUt heuristiques        = ", round(t_heur, digits=4), " s")
+
+    #print les valeurs avec HiGHS
+    println("z HiGHS            = ", z_opt, " (", statut, ")")
+    println("borne sup | gap    = ", borne, " | ", gap)
+    println("Temps HiGHS        = ", round(t_highs, digits=2), " s")
     
 
 end 
 
 
-function experimentation()
+function experimentationSPP()
     fichiers = readdir("Data")
     for f in fichiers 
         fname=joinpath("Data", f)
