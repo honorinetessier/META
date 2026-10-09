@@ -112,11 +112,12 @@ function recherche_locale_SPP(C,A,X_init)
     return X,z
 end
 
-function solution_exacte_SPP_HiGHS(C, A;X_start=nothing)
-    time_limit = 10.0
+function solution_exacte_SPP_HiGHS(C, A;X_start=nothing,time_limit=10.0)
     spp = setSPP(C, A)
     set_optimizer(spp, HiGHS.Optimizer)
     set_silent(spp)
+    set_attribute(spp, "presolve", "off")
+
     set_time_limit_sec(spp, time_limit)
 
     if X_start !== nothing
@@ -128,24 +129,28 @@ function solution_exacte_SPP_HiGHS(C, A;X_start=nothing)
     statut = termination_status(spp)
     if has_values(spp)
         X = round.(Int, value.(spp[:x]))
-        return X, objective_value(spp), objective_bound(spp), relative_gap(spp), statut
+        return X, objective_value(spp), objective_bound(spp), relative_gap(spp), statut, solve_time(spp)
     else
-        return nothing, nothing, nothing, nothing, statut
+        return nothing, nothing, nothing, nothing, statut, solve_time(spp)
     end
 end
 
     
 function resoudreSPP(fname)
     C, A = loadSPP(fname)
+
     t = time()
-    X_0 = solution_SPP(C,A)
-    z_0 = dot(C,X_0)
-    X,z = recherche_locale_SPP(C,A,X_0)
-    t_heur = time() - t
+    X_0 = solution_SPP(C, A)
+    t_glouton = time() - t
+    z_0 = dot(C, X_0)
+
+    t = time()
+    X, z = recherche_locale_SPP(C, A, X_0)
+    t_ls = time() - t
 
     #résolution avec HiGHs
     t = time()
-    X_opt, z_opt, borne, gap, statut = solution_exacte_SPP_HiGHS(C, A; X_start=X)
+    X_opt, z_opt, borne, gap, statut, t_solve = solution_exacte_SPP_HiGHS(C, A; X_start=X, time_limit=10.0)    
     t_highs = time() - t
 
 
@@ -154,14 +159,16 @@ function resoudreSPP(fname)
     println("valeur de z glouton = ",z_0)
     #println("solution finale (après recherche locale) : ",X)
     println("valeur de z après recherche locale = ",z)
-    #print le temps de résolution  
-    println("CPUt heuristiques        = ", round(t_heur, digits=4), " s")
+    #print le temps de résolution du glouton  
+    println("CPUt Glouton      = ", round(t_glouton, digits=4), " s")
+    #print le temps de résolution du glouton  
+    println("CPUt LS      = ", round(t_ls, digits=4), " s")
 
     #print les valeurs avec HiGHS
-    println("z HiGHS            = ", z_opt, " (", statut, ")")
-    println("borne sup | gap    = ", borne, " | ", gap)
-    println("Temps HiGHS        = ", round(t_highs, digits=2), " s")
-    
+    println("z HiGHS                  = ", z_opt, " (", statut, ")")
+    println("borne sup | gap          = ", borne, " | ", gap)
+    println("CPUt HiGHS (total)       = ", round(t_highs, digits=2), " s")
+    println("CPUt HiGHS (solveur)     = ", round(t_solve, digits=2), " s")
 
 end 
 

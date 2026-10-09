@@ -132,13 +132,96 @@ function localSearchImprovement(C,A,x)
     return X,z
 end
 
+
+function reactivGRASP(C,A,listeAlpha,N,tmax)
+    n=length(listeAlpha)
+    zBest= -Inf
+    zWorst= Inf
+    memoire = [Float64[] for _ in 1:n] 
+    meilleure_sol= nothing
+    p = fill(1/n, n)
+    q = zeros(n)
+
+    tStart = time()
+    iter = 0
+    iterTotal=0
+
+    while (time() - tStart) < tmax
+        iter=iter+1
+        iterTotal=iterTotal+1
+
+        k=tirageAlpha(p) 
+
+        S  = greedyRandomizedConstruction(C,A,listeAlpha[k])
+        x_ameliore , z_ameliore = localSearchImprovement(C,A,S)
+
+        push!(memoire[k],z_ameliore)
+
+        zWorst = min(zWorst, z_ameliore)
+
+        if zBest<z_ameliore
+            zBest=z_ameliore
+            meilleure_sol=x_ameliore
+        end
+
+        if iter % N == 0 && zBest > zWorst && all(!isempty, memoire) #all(!isempty, memoire) c'est pour eviter qu'on mette a jour les probas alors que des alphas n'ont pas encore été tester
+            #on fait un modulo sur les iter car si on fait iter=N  et que une des 2  conditions n'est pas respecter on metteras jamais à jour q et p 
+            iter=0
+            cptQ=0 
+
+            liste_zAVG=mis_a_jour_AVG(memoire)
+            for k in 1:n 
+                q[k] = (liste_zAVG[k] - zWorst) / (zBest - zWorst)
+                cptQ= cptQ + q[k] 
+            end
+
+            if cptQ>0
+                for k in 1:n 
+                    p[k]= q[k] / cptQ
+                end
+            end
+        end
+        
+    end
+
+    return meilleure_sol, zBest , iterTotal
+
+end
+
+function tirageAlpha(p) 
+    r= rand()
+    pk_cumule= 0 
+    for k in 1:length(p)
+        pk_cumule=p[k] + pk_cumule
+        
+        if r <= pk_cumule 
+            return k 
+        end
+    end
+    return length(p) #au cas ou r = 0.99999999 et que donc r <= pk_cumule jamais satisfait a cause des erreurs d'arrondie cf algo num
+end
+
+function mis_a_jour_AVG(memoire) 
+    liste_zAVG=zeros(length(memoire))
+    for k in 1:length(memoire)
+        m =length(memoire[k])
+        for i in 1:m
+            liste_zAVG[k]= liste_zAVG[k]+ memoire[k][i]
+        end
+        liste_zAVG[k]=liste_zAVG[k]/m
+    end
+    return liste_zAVG
+end
+
 function resoudreSPP(fname)
     C, A = loadSPP(fname)
     z,X = GRASP(C,A,0.75,200)
 
+    x_RG, z_RG , nbIter = reactivGRASP(C,A,[0.5 , 0.75 , 0.87 ],100 , 10 )
 
     println("----Résultat SPP $fname ----")
     println("valeur de z GRASP = ",z)
+    println("valeur de z reactiveGRASP = ",z_RG)
 end 
 
 
