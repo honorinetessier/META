@@ -5,13 +5,18 @@ using JuMP
 using HiGHS
 using LinearAlgebra
 
-function GRASP(C,A,alpha,i_max)
+function GRASP(C,A,alpha,t_max)
     n,m=size(A)
     x_best = zeros(Int,m)
     z_best = 0
-    i=0
-    while (i<i_max)
-        i+=1
+    
+    tStart = time()
+    iter = 0
+    iterTotal=0
+
+    while (time() - tStart) < t_max
+        iter=iter+1
+        iterTotal=iterTotal+1
         x = greedyRandomizedConstruction(C,A,alpha)
         x_ameliore , z_ameliore = localSearchImprovement(C,A,x)
         if (z_ameliore > z_best)
@@ -19,7 +24,7 @@ function GRASP(C,A,alpha,i_max)
             z_best = z_ameliore
         end
     end
-    return z_best, x_best
+    return  x_best, z_best, iterTotal 
 end
 
 
@@ -215,7 +220,7 @@ end
 
 function resoudreSPP(fname)
     C, A = loadSPP(fname)
-    z,X = GRASP(C,A,0.75,200)
+    x ,z ,nb_iter = GRASP(C,A,0.75,10)
 
     x_RG, z_RG , nbIter = reactivGRASP(C,A,[0.5 , 0.75 , 0.87 ],100 , 10 )
 
@@ -233,5 +238,43 @@ function experimentationSPP()
         resoudreSPP(fname)
         cpu_t = time() - t_debut
         println("Temps CPU (CPUt)   : ",cpu_t, " secondes")
+    end
+end
+
+
+function influenceParametre()
+    fichiers = readdir("Data")
+    println("==================================================")
+    println("   1. TEST INFLUENCE DE ALPHA (GRASP)   ")
+    println("==================================================")
+
+    alphas = [0.1, 0.3, 0.5, 0.75, 0.9]
+
+    for f in fichiers
+        fname = joinpath("Data", f)
+        C, A = loadSPP(fname)
+        println("\n--- Instance : $f ---")
+        
+        for alpha in alphas
+            x_G, z_G, nbIter_G = GRASP(C, A, alpha, 10)
+            println("alpha = $alpha | z_best = $z_G | iterations = $nbIter_G")
+        end
+    end
+
+    println("\n==================================================")
+    println("  2. TEST INFLUENCE DE N_ALPHA (REACTIVE GRASP)  ")
+    println("==================================================")
+    
+    N_alphas = [20, 50, 100, 200]
+    
+    for f in fichiers
+        fname = joinpath("Data", f)
+        C, A = loadSPP(fname)
+        println("\n--- Instance : $f ---")
+        
+        for N in N_alphas
+            x_RG, z_RG, nbIter_RG = reactivGRASP(C, A, alphas, N, 10)
+            println("n_alpha = $N | z_best = $z_RG | iterations = $nbIter_RG")
+        end
     end
 end
