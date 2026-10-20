@@ -144,6 +144,7 @@ function reactivGRASP(C,A,listeAlpha,N,tmax)
     zWorst= Inf
     memoire = [Float64[] for _ in 1:n] 
     meilleure_sol= nothing
+    zMaxAlpha = fill(-Inf, n)
     p = fill(1/n, n)
     q = zeros(n)
 
@@ -151,15 +152,19 @@ function reactivGRASP(C,A,listeAlpha,N,tmax)
     iter = 0
     iterTotal=0
 
+    counts = zeros(Int, n)
+
     while (time() - tStart) < tmax
         iter=iter+1
         iterTotal=iterTotal+1
 
-        k=tirageAlpha(p) 
+        k=tirageAlpha(p)
+        counts[k] += 1
+ 
 
         S  = greedyRandomizedConstruction(C,A,listeAlpha[k])
         x_ameliore , z_ameliore = localSearchImprovement(C,A,S)
-
+        zMaxAlpha[k] = max(zMaxAlpha[k], z_ameliore)
         push!(memoire[k],z_ameliore)
 
         zWorst = min(zWorst, z_ameliore)
@@ -189,7 +194,7 @@ function reactivGRASP(C,A,listeAlpha,N,tmax)
         
     end
 
-    return meilleure_sol, zBest , iterTotal
+    return meilleure_sol, zBest , iterTotal , p, counts, mis_a_jour_AVG(memoire),zMaxAlpha
 
 end
 
@@ -222,24 +227,12 @@ function resoudreSPP(fname)
     C, A = loadSPP(fname)
     x ,z ,nb_iter = GRASP(C,A,0.75,10)
 
-    x_RG, z_RG , nbIter = reactivGRASP(C,A,[0.5 , 0.75 , 0.87 ],100 , 10 )
+    x_RG, z_RG , nbIter,  p, counts, memoire,_ = reactivGRASP(C,A,[0.5 , 0.75 , 0.87 ],100 , 10 )
 
     println("----Résultat SPP $fname ----")
     println("valeur de z GRASP = ",z)
     println("valeur de z reactiveGRASP = ",z_RG)
 end 
-
-
-function experimentationSPP()
-    fichiers = readdir("Data")
-    for f in fichiers 
-        fname=joinpath("Data", f)
-        t_debut = time()
-        resoudreSPP(fname)
-        cpu_t = time() - t_debut
-        println("Temps CPU (CPUt)   : ",cpu_t, " secondes")
-    end
-end
 
 
 function influenceParametre()
@@ -278,3 +271,4 @@ function influenceParametre()
         end
     end
 end
+

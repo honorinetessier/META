@@ -1,0 +1,246 @@
+instance;z_ref;G_min;G_max;G_moy;G_std;G_iter;R_min;R_max;R_moy;R_std;R_iter;p_final
+didactic.dat;30.0;30.0;30.0;30.0;0.0;3.2188214e7;30.0;30.0;30.0;0.0;3.1211246e7;0.333/0.333/0.333
+pb_1000rnd0100.dat;67.0;67.0;67.0;67.0;0.0;2337.0;67.0;67.0;67.0;0.0;2225.0;0.301/0.335/0.364
+pb_1000rnd0700.dat;2172.0;2150.0;2170.0;2158.0;6.88;22.0;2151.0;2172.0;2159.9;7.89;23.0;0.333/0.333/0.333
+pb_100rnd1000.dat;39.0;37.0;37.0;37.0;0.0;735102.0;39.0;39.0;39.0;0.0;679699.0;0.336/0.332/0.332
+pb_2000rnd0100.dat;40.0;40.0;40.0;40.0;0.0;567.0;40.0;40.0;40.0;0.0;556.0;0.271/0.333/0.397
+pb_2000rnd0300.dat;430.0;404.0;430.0;414.0;8.96;65.0;395.0;421.0;410.5;9.02;54.0;0.333/0.333/0.333
+pb_200rnd0100.dat;415.0;405.0;408.0;407.1;1.45;3611.0;409.0;415.0;413.8;1.75;3267.0;0.329/0.343/0.328
+pb_200rnd1800.dat;18.0;17.0;17.0;17.0;0.0;214392.0;18.0;18.0;18.0;0.0;215108.0;0.297/0.353/0.35
+pb_500rnd0100.dat;318.0;311.0;318.0;313.4;2.07;1160.0;306.0;315.0;312.1;3.03;1115.0;0.255/0.341/0.405
+pb_500rnd0800.dat;83.0;81.0;81.0;81.0;0.0;90622.0;82.0;83.0;82.3;0.48;90418.0;0.308/0.346/0.346
+
+
+TERMINAL :
+
+experimentationSPP()
+run 1 : GRASP 60.0 s (31464498 it) | Reactive 60.0 s (31241989 it)
+run 2 : GRASP 60.0 s (32494654 it) | Reactive 60.0 s (31423166 it)
+run 3 : GRASP 60.0 s (32263790 it) | Reactive 60.0 s (31273375 it)
+run 4 : GRASP 60.0 s (32361756 it) | Reactive 60.0 s (31274456 it)
+run 5 : GRASP 60.0 s (31684357 it) | Reactive 60.0 s (31178037 it)
+run 6 : GRASP 60.0 s (32434032 it) | Reactive 60.0 s (31419214 it)
+run 7 : GRASP 60.0 s (32324949 it) | Reactive 60.0 s (31276840 it)
+run 8 : GRASP 60.0 s (32387200 it) | Reactive 60.0 s (30824311 it)
+run 9 : GRASP 60.0 s (32227843 it) | Reactive 60.0 s (31168544 it)
+run 10 : GRASP 60.0 s (32239065 it) | Reactive 60.0 s (31032531 it)
+
+---- Résultat SPP Data\didactic.dat (tmax=60 s, 10 runs) ----
+GRASP (alpha=0.75)  : zmin=30 | zmax=30 | zmoy=30.00 | std=0.00 | iter moy=32188214 | écart moy=0.00%
+ReactiveGRASP (N=100): zmin=30 | zmax=30 | zmoy=30.00 | std=0.00 | iter moy=31211246 | écart moy=0.00%
+alphas                   = [0.5, 0.75, 0.87]
+p final moyen            = [0.333, 0.333, 0.333]
+alpha le plus probable   = indéterminé (p quasi uniforme)
+tirages moyens par alpha = [1.04038557e7, 1.04028952e7, 1.04044954e7]
+z moyen par alpha        = [30.0, 30.0, 30.0]
+z max par alpha          = [30.0, 30.0, 30.0]
+mises à jour de p (approx.) = 312112 par run
+meilleure valeur connue  = 30.0
+Temps CPU (CPUt)   : 1200.4 secondes
+run 1 : GRASP 60.0 s (2288 it) | Reactive 60.0 s (2200 it)
+run 2 : GRASP 60.0 s (2325 it) | Reactive 60.0 s (2205 it)
+run 3 : GRASP 60.0 s (2374 it) | Reactive 60.0 s (2259 it)
+run 4 : GRASP 60.0 s (2313 it) | Reactive 60.1 s (2185 it)
+run 5 : GRASP 60.0 s (2336 it) | Reactive 60.0 s (2231 it)
+run 6 : GRASP 60.0 s (2350 it) | Reactive 60.0 s (2230 it)
+run 7 : GRASP 60.0 s (2343 it) | Reactive 60.0 s (2251 it)
+run 8 : GRASP 60.0 s (2364 it) | Reactive 60.0 s (2226 it)
+run 9 : GRASP 60.0 s (2337 it) | Reactive 60.0 s (2213 it)
+run 10 : GRASP 60.0 s (2340 it) | Reactive 60.0 s (2248 it)
+
+---- Résultat SPP Data\pb_1000rnd0100.dat (tmax=60 s, 10 runs) ----
+GRASP (alpha=0.75)  : zmin=67 | zmax=67 | zmoy=67.00 | std=0.00 | iter moy=2337 | écart moy=0.00%
+ReactiveGRASP (N=100): zmin=67 | zmax=67 | zmoy=67.00 | std=0.00 | iter moy=2225 | écart moy=0.00%
+alphas                   = [0.5, 0.75, 0.87]
+p final moyen            = [0.301, 0.335, 0.364]
+alpha le plus probable   = 0.87
+tirages moyens par alpha = [668.8, 744.9, 811.1]
+z moyen par alpha        = [40.28, 41.7, 42.97]
+z max par alpha          = [67.0, 67.0, 59.0]
+mises à jour de p (approx.) = 22 par run
+meilleure valeur connue  = 67.0
+Temps CPU (CPUt)   : 1200.4 secondes
+run 1 : GRASP 62.6 s (22 it) | Reactive 63.0 s (23 it)
+run 2 : GRASP 60.4 s (21 it) | Reactive 61.0 s (23 it)
+run 3 : GRASP 61.4 s (22 it) | Reactive 62.1 s (23 it)
+run 4 : GRASP 62.3 s (22 it) | Reactive 61.2 s (23 it)
+run 5 : GRASP 62.4 s (22 it) | Reactive 60.8 s (23 it)
+run 6 : GRASP 60.2 s (20 it) | Reactive 63.0 s (25 it)
+run 7 : GRASP 60.2 s (21 it) | Reactive 62.1 s (23 it)
+run 8 : GRASP 61.1 s (23 it) | Reactive 62.9 s (23 it)
+run 9 : GRASP 60.4 s (21 it) | Reactive 61.1 s (22 it)
+run 10 : GRASP 61.7 s (23 it) | Reactive 60.4 s (23 it)
+
+---- Résultat SPP Data\pb_1000rnd0700.dat (tmax=60 s, 10 runs) ----
+GRASP (alpha=0.75)  : zmin=2150 | zmax=2170 | zmoy=2158.00 | std=6.88 | iter moy=22 | écart moy=0.64%
+ReactiveGRASP (N=100): zmin=2151 | zmax=2172 | zmoy=2159.90 | std=7.89 | iter moy=23 | écart moy=0.56%
+alphas                   = [0.5, 0.75, 0.87]
+p final moyen            = [0.333, 0.333, 0.333]
+alpha le plus probable   = indéterminé (p quasi uniforme)
+tirages moyens par alpha = [8.0, 7.9, 7.2]
+z moyen par alpha        = [2105.49, 2130.98, 2137.92]
+z max par alpha          = [2167.0, 2172.0, 2166.0]
+mises à jour de p (approx.) = 0 par run
+meilleure valeur connue  = 2172.0
+Temps CPU (CPUt)   : 1230.4 secondes
+run 1 : GRASP 60.0 s (734174 it) | Reactive 60.0 s (682461 it)
+run 2 : GRASP 60.0 s (736281 it) | Reactive 60.0 s (680986 it)
+run 3 : GRASP 60.0 s (734624 it) | Reactive 60.0 s (655455 it)
+run 4 : GRASP 60.0 s (736518 it) | Reactive 60.0 s (683403 it)
+run 5 : GRASP 60.0 s (732849 it) | Reactive 60.0 s (683038 it)
+run 6 : GRASP 60.0 s (737354 it) | Reactive 60.0 s (683100 it)
+run 7 : GRASP 60.0 s (735440 it) | Reactive 60.0 s (682012 it)
+run 8 : GRASP 60.0 s (737830 it) | Reactive 60.0 s (679356 it)
+run 9 : GRASP 60.0 s (736288 it) | Reactive 60.0 s (684182 it)
+run 10 : GRASP 60.0 s (729657 it) | Reactive 60.0 s (683000 it)
+
+---- Résultat SPP Data\pb_100rnd1000.dat (tmax=60 s, 10 runs) ----
+GRASP (alpha=0.75)  : zmin=37 | zmax=37 | zmoy=37.00 | std=0.00 | iter moy=735102 | écart moy=5.13%
+ReactiveGRASP (N=100): zmin=39 | zmax=39 | zmoy=39.00 | std=0.00 | iter moy=679699 | écart moy=0.00%
+alphas                   = [0.5, 0.75, 0.87]
+p final moyen            = [0.336, 0.332, 0.332]
+alpha le plus probable   = indéterminé (p quasi uniforme)
+tirages moyens par alpha = [228854.4, 225464.1, 225380.8]
+z moyen par alpha        = [36.05, 36.0, 36.0]
+z max par alpha          = [39.0, 37.0, 37.0]
+mises à jour de p (approx.) = 6797 par run
+meilleure valeur connue  = 39.0
+Temps CPU (CPUt)   : 1200.1 secondes
+run 1 : GRASP 60.1 s (569 it) | Reactive 60.1 s (558 it)
+run 2 : GRASP 60.0 s (564 it) | Reactive 60.3 s (543 it)
+run 3 : GRASP 60.1 s (572 it) | Reactive 60.1 s (561 it)
+run 4 : GRASP 60.0 s (565 it) | Reactive 60.0 s (558 it)
+run 5 : GRASP 60.0 s (568 it) | Reactive 60.0 s (552 it)
+run 6 : GRASP 60.1 s (569 it) | Reactive 60.1 s (552 it)
+run 7 : GRASP 60.1 s (561 it) | Reactive 60.1 s (559 it)
+run 8 : GRASP 60.1 s (559 it) | Reactive 60.1 s (543 it)
+run 9 : GRASP 60.1 s (575 it) | Reactive 60.0 s (575 it)
+run 10 : GRASP 60.0 s (564 it) | Reactive 60.1 s (554 it)
+
+---- Résultat SPP Data\pb_2000rnd0100.dat (tmax=60 s, 10 runs) ----
+GRASP (alpha=0.75)  : zmin=40 | zmax=40 | zmoy=40.00 | std=0.00 | iter moy=567 | écart moy=0.00%
+ReactiveGRASP (N=100): zmin=40 | zmax=40 | zmoy=40.00 | std=0.00 | iter moy=556 | écart moy=0.00%
+alphas                   = [0.5, 0.75, 0.87]
+p final moyen            = [0.271, 0.333, 0.397]
+alpha le plus probable   = 0.87
+tirages moyens par alpha = [149.5, 192.3, 213.7]
+z moyen par alpha        = [22.78, 24.15, 25.58]
+z max par alpha          = [40.0, 40.0, 40.0]
+mises à jour de p (approx.) = 6 par run
+meilleure valeur connue  = 40.0
+Temps CPU (CPUt)   : 1201.6 secondes
+run 1 : GRASP 60.7 s (69 it) | Reactive 60.8 s (58 it)
+run 2 : GRASP 61.1 s (62 it) | Reactive 60.0 s (58 it)
+run 3 : GRASP 63.8 s (63 it) | Reactive 60.8 s (53 it)
+run 4 : GRASP 61.0 s (62 it) | Reactive 60.1 s (54 it)
+run 5 : GRASP 60.6 s (64 it) | Reactive 61.7 s (56 it)
+run 6 : GRASP 60.6 s (69 it) | Reactive 60.5 s (48 it)
+run 7 : GRASP 60.1 s (62 it) | Reactive 60.2 s (60 it)
+run 8 : GRASP 60.8 s (62 it) | Reactive 60.1 s (44 it)
+run 9 : GRASP 60.7 s (73 it) | Reactive 60.5 s (58 it)
+run 10 : GRASP 61.0 s (67 it) | Reactive 60.2 s (48 it)
+
+---- Résultat SPP Data\pb_2000rnd0300.dat (tmax=60 s, 10 runs) ----
+GRASP (alpha=0.75)  : zmin=404 | zmax=430 | zmoy=414.00 | std=8.96 | iter moy=65 | écart moy=3.72%
+ReactiveGRASP (N=100): zmin=395 | zmax=421 | zmoy=410.50 | std=9.02 | iter moy=54 | écart moy=4.53%
+alphas                   = [0.5, 0.75, 0.87]
+p final moyen            = [0.333, 0.333, 0.333]
+alpha le plus probable   = indéterminé (p quasi uniforme)
+tirages moyens par alpha = [18.1, 18.3, 17.3]
+z moyen par alpha        = [339.02, 370.5, 377.77]
+z max par alpha          = [385.0, 420.0, 421.0]
+mises à jour de p (approx.) = 1 par run
+meilleure valeur connue  = 430.0
+Temps CPU (CPUt)   : 1215.1 secondes
+run 1 : GRASP 60.0 s (3643 it) | Reactive 60.0 s (3260 it)
+run 2 : GRASP 60.0 s (3643 it) | Reactive 60.0 s (3276 it)
+run 3 : GRASP 60.0 s (3631 it) | Reactive 60.0 s (3248 it)
+run 4 : GRASP 60.0 s (3582 it) | Reactive 60.0 s (3325 it)
+run 5 : GRASP 60.0 s (3546 it) | Reactive 60.0 s (3284 it)
+run 6 : GRASP 60.0 s (3606 it) | Reactive 60.0 s (3245 it)
+run 7 : GRASP 60.0 s (3607 it) | Reactive 60.0 s (3275 it)
+run 8 : GRASP 60.0 s (3597 it) | Reactive 60.0 s (3253 it)
+run 9 : GRASP 60.0 s (3629 it) | Reactive 60.0 s (3281 it)
+run 10 : GRASP 60.0 s (3625 it) | Reactive 60.0 s (3227 it)
+
+---- Résultat SPP Data\pb_200rnd0100.dat (tmax=60 s, 10 runs) ----
+GRASP (alpha=0.75)  : zmin=405 | zmax=408 | zmoy=407.10 | std=1.45 | iter moy=3611 | écart moy=1.90%
+ReactiveGRASP (N=100): zmin=409 | zmax=415 | zmoy=413.80 | std=1.75 | iter moy=3267 | écart moy=0.29%
+alphas                   = [0.5, 0.75, 0.87]
+p final moyen            = [0.329, 0.343, 0.328]
+alpha le plus probable   = 0.75
+tirages moyens par alpha = [1089.5, 1114.5, 1063.4]
+z moyen par alpha        = [366.47, 368.97, 366.19]
+z max par alpha          = [415.0, 405.0, 403.0]
+mises à jour de p (approx.) = 33 par run
+meilleure valeur connue  = 415.0
+Temps CPU (CPUt)   : 1200.2 secondes
+run 1 : GRASP 60.0 s (213853 it) | Reactive 60.0 s (214833 it)
+run 2 : GRASP 60.0 s (217669 it) | Reactive 60.0 s (215816 it)
+run 3 : GRASP 60.0 s (216053 it) | Reactive 60.0 s (209784 it)
+run 4 : GRASP 60.0 s (195491 it) | Reactive 60.0 s (215208 it)
+run 5 : GRASP 60.0 s (216012 it) | Reactive 60.0 s (215928 it)
+run 6 : GRASP 60.0 s (216649 it) | Reactive 60.0 s (215953 it)
+run 7 : GRASP 60.0 s (217088 it) | Reactive 60.0 s (215854 it)
+run 8 : GRASP 60.0 s (217099 it) | Reactive 60.0 s (215834 it)
+run 9 : GRASP 60.0 s (217607 it) | Reactive 60.0 s (215931 it)
+run 10 : GRASP 60.0 s (216402 it) | Reactive 60.0 s (215937 it)
+
+---- Résultat SPP Data\pb_200rnd1800.dat (tmax=60 s, 10 runs) ----
+GRASP (alpha=0.75)  : zmin=17 | zmax=17 | zmoy=17.00 | std=0.00 | iter moy=214392 | écart moy=5.56%
+ReactiveGRASP (N=100): zmin=18 | zmax=18 | zmoy=18.00 | std=0.00 | iter moy=215108 | écart moy=0.00%
+alphas                   = [0.5, 0.75, 0.87]
+p final moyen            = [0.297, 0.353, 0.35]
+alpha le plus probable   = 0.75
+tirages moyens par alpha = [62968.0, 76511.2, 75628.6]
+z moyen par alpha        = [14.97, 15.71, 15.67]
+z max par alpha          = [18.0, 17.0, 17.0]
+mises à jour de p (approx.) = 2151 par run
+meilleure valeur connue  = 18.0
+Temps CPU (CPUt)   : 1200.1 secondes
+run 1 : GRASP 60.0 s (1162 it) | Reactive 60.0 s (1136 it)
+run 2 : GRASP 60.0 s (1193 it) | Reactive 60.0 s (1101 it)
+run 3 : GRASP 60.0 s (1188 it) | Reactive 60.0 s (1121 it)
+run 4 : GRASP 60.0 s (1138 it) | Reactive 60.0 s (1101 it)
+run 5 : GRASP 60.1 s (1117 it) | Reactive 60.0 s (1131 it)
+run 6 : GRASP 60.0 s (1168 it) | Reactive 60.1 s (1131 it)
+run 7 : GRASP 60.1 s (1162 it) | Reactive 60.2 s (1113 it)
+run 8 : GRASP 60.0 s (1155 it) | Reactive 60.1 s (1120 it)
+run 9 : GRASP 60.0 s (1145 it) | Reactive 60.1 s (1114 it)
+run 10 : GRASP 60.0 s (1176 it) | Reactive 60.0 s (1080 it)
+
+---- Résultat SPP Data\pb_500rnd0100.dat (tmax=60 s, 10 runs) ----
+GRASP (alpha=0.75)  : zmin=311 | zmax=318 | zmoy=313.40 | std=2.07 | iter moy=1160 | écart moy=1.45%
+ReactiveGRASP (N=100): zmin=306 | zmax=315 | zmoy=312.10 | std=3.03 | iter moy=1115 | écart moy=1.86%
+alphas                   = [0.5, 0.75, 0.87]
+p final moyen            = [0.255, 0.341, 0.405]
+alpha le plus probable   = 0.87
+tirages moyens par alpha = [283.8, 378.5, 452.5]
+z moyen par alpha        = [248.2, 264.8, 277.21]
+z max par alpha          = [309.0, 315.0, 314.0]
+mises à jour de p (approx.) = 11 par run
+meilleure valeur connue  = 318.0
+Temps CPU (CPUt)   : 1200.9 secondes
+run 1 : GRASP 60.0 s (90401 it) | Reactive 60.0 s (90638 it)
+run 2 : GRASP 60.0 s (90853 it) | Reactive 60.0 s (90112 it)
+run 3 : GRASP 60.0 s (90696 it) | Reactive 60.0 s (90574 it)
+run 4 : GRASP 60.0 s (90770 it) | Reactive 60.0 s (90331 it)
+run 5 : GRASP 60.0 s (89976 it) | Reactive 60.0 s (90613 it)
+run 6 : GRASP 60.0 s (90692 it) | Reactive 60.0 s (90716 it)
+run 7 : GRASP 60.0 s (90849 it) | Reactive 60.0 s (90364 it)
+run 8 : GRASP 60.0 s (90820 it) | Reactive 60.0 s (90484 it)
+run 9 : GRASP 60.0 s (90907 it) | Reactive 60.0 s (90695 it)
+run 10 : GRASP 60.0 s (90260 it) | Reactive 60.0 s (89658 it)
+
+---- Résultat SPP Data\pb_500rnd0800.dat (tmax=60 s, 10 runs) ----
+GRASP (alpha=0.75)  : zmin=81 | zmax=81 | zmoy=81.00 | std=0.00 | iter moy=90622 | écart moy=2.41%
+ReactiveGRASP (N=100): zmin=82 | zmax=83 | zmoy=82.30 | std=0.48 | iter moy=90418 | écart moy=0.84%
+alphas                   = [0.5, 0.75, 0.87]
+p final moyen            = [0.308, 0.346, 0.346]
+alpha le plus probable   = 0.75
+tirages moyens par alpha = [27741.7, 31320.9, 31355.9]
+z moyen par alpha        = [75.31, 76.23, 76.22]
+z max par alpha          = [83.0, 81.0, 81.0]
+mises à jour de p (approx.) = 904 par run
+meilleure valeur connue  = 83.0
+Temps CPU (CPUt)   : 1200.2 secondes
