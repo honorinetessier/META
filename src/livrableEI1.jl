@@ -137,7 +137,7 @@ end
 
     
 function resoudreSPP(fname)
-    C, A = loadSPP(fname)
+    C, A = loadSPP(joinpath("..", "dat", fname))
 
     t = time()
     X_0 = solution_SPP(C, A)
@@ -172,11 +172,10 @@ function resoudreSPP(fname)
 
 end 
 
-
 function experimentationSPP()
-    fichiers = readdir("Data")
+    fichiers = readdir("../dat")
     for f in fichiers 
-        fname=joinpath("Data", f)
+        fname = f
         t_debut = time()
         resoudreSPP(fname)
         cpu_t = time() - t_debut

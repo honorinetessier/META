@@ -224,7 +224,7 @@ function mis_a_jour_AVG(memoire)
 end
 
 function resoudreSPP(fname)
-    C, A = loadSPP(fname)
+    C, A = loadSPP(joinpath("..", "dat", fname))
     x ,z ,nb_iter = GRASP(C,A,0.75,10)
 
     x_RG, z_RG , nbIter,  p, counts, memoire,_ = reactivGRASP(C,A,[0.5 , 0.75 , 0.87 ],100 , 10 )
@@ -236,7 +236,7 @@ end
 
 
 function influenceParametre()
-    fichiers = readdir("Data")
+    fichiers = readdir("../dat")
     println("==================================================")
     println("   1. TEST INFLUENCE DE ALPHA (GRASP)   ")
     println("==================================================")
@@ -244,7 +244,7 @@ function influenceParametre()
     alphas = [0.1, 0.3, 0.5, 0.75, 0.9]
 
     for f in fichiers
-        fname = joinpath("Data", f)
+        fname = joinpath("..", "dat", f)
         C, A = loadSPP(fname)
         println("\n--- Instance : $f ---")
         
@@ -261,7 +261,7 @@ function influenceParametre()
     N_alphas = [20, 50, 100, 200]
     
     for f in fichiers
-        fname = joinpath("Data", f)
+        fname = joinpath("..", "dat", f)
         C, A = loadSPP(fname)
         println("\n--- Instance : $f ---")
         
